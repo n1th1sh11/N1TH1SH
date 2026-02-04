@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kanna Nithish Kumar | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- VANTA BACKGROUND -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+</head>
+
+<body>
+  <div id="vanta-bg"></div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- CONTENT -->
+  <main id="content"></main>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor"></div>
+
+  <!-- DATA -->
+  <script src="content.js"></script>
+
+  <script>
+    /* BACKGROUND */
+    VANTA.NET({
+      el: "#vanta-bg",
+      mouseControls: true,
+      touchControls: true,
+      color: 0x3fff6c,
+      backgroundColor: 0x000000,
+      points: 14,
+      maxDistance: 20,
+      spacing: 18,
+      showDots: false
+    });
+
+    /* RENDER CONTENT */
+    document.getElementById("content").innerHTML = `
+      <section id="home" class="hero">
+        <div class="hero-left">
+          ${DATA.hero.map(h => `
+            <h1 class="reveal big ${h.highlight ? 'highlight' : ''}">
+              ${h.text}
+            </h1>
+          `).join("")}
+          <p class="reveal tagline">${DATA.tagline}</p>
+        </div>
+
+        <div class="hero-right">
+          <div class="img-card">
+            <img src="profile.jpg" alt="Profile Photo">
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <h3>About Me</h3>
+        ${DATA.about.map(t => `<p class="reveal">${t}</p>`).join("")}
+      </section>
+
+      <section id="education">
+        <h3>Education</h3>
+        <p class="reveal">${DATA.education}</p>
+      </section>
+
+      <section id="skills">
+        <h3>Skills</h3>
+        <ul>
+          ${DATA.skills.map(s => `<li class="reveal">${s}</li>`).join("")}
+        </ul>
+      </section>
+
+      <section id="projects">
+        <h3>Projects</h3>
+        ${DATA.projects.map(p => `
+          <div class="card reveal">
+            <h4>${p.title}</h4>
+            <p>${p.desc}</p>
+            <small>${p.tech}</small>
+          </div>
+        `).join("")}
+      </section>
+
+      <section id="contact">
+        <h3>Contact</h3>
+        <p>Email: ${DATA.contact.email}</p>
+        <p>GitHub: ${DATA.contact.github}</p>
+        <p>LinkedIn: ${DATA.contact.linkedin}</p>
+      </section>
+    `;
+
+    /* SCROLL REVEAL */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => e.isIntersecting && e.target.classList.add("active"));
+    }, { threshold: 0.3 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    /* IMAGE TILT */
+    const img = document.querySelector(".img-card");
+    document.addEventListener("mousemove", e => {
+      const x = (window.innerWidth / 2 - e.pageX) / 35;
+      const y = (window.innerHeight / 2 - e.pageY) / 35;
+      img.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+    });
+
+    /* CUSTOM CURSOR */
+    const cursor = document.querySelector(".cursor");
+    document.addEventListener("mousemove", e => {
+      cursor.style.left = e.clientX + "px";
+      cursor.style.top = e.clientY + "px";
+    });
+  </script>
+</body>
+</html>
